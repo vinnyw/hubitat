@@ -255,7 +255,8 @@ void commandBlindSetPosition(String blindAppId, BigDecimal requestedPosition) {
         logWarn("Blind App ${blindAppId} was not found.")
         return
     }
-    blindApp.commandSetPosition(clampPosition(requestedPosition))
+    // Convert public openness to the internal closure-based position.
+    blindApp.commandSetPosition(100 - clampPosition(requestedPosition))
 }
 
 void commandBlindStartPositionChange(String blindAppId, String direction) {
@@ -325,7 +326,7 @@ private List<Map> eventsForSnapshot(Map snapshot) {
     Map normalized = normalizeSnapshot(snapshot)
 
     List<Map> events = [
-        [name: 'position', value: normalized.position, unit: '%'],
+        [name: 'position', value: 100 - normalized.position, unit: '%'],
         [name: 'windowShade', value: normalized.windowShade]
     ]
 
